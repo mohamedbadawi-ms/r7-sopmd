@@ -45,7 +45,10 @@ Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « N
 
 ### Points d'attention signalés par le README du jeu
 
-- 7 fichiers ont des marqueurs FING erronés : SOP1_SA, SOP1_SC, SOP2_SA, SOP2_SC, SOP4_SB, SOP17_SC et SOP18_SB. Les bons marqueurs sont dans `Tech_Markup`. **À vérifier** : la segmentation fournie pour ces fichiers est-elle correcte ?
+- 7 fichiers ont des marqueurs FING erronés : SOP1_SA, SOP1_SC, SOP2_SA, SOP2_SC, SOP4_SB, SOP17_SC et SOP18_SB. Les bons marqueurs sont dans `Tech_Markup`. **Vérifié le 21/11/2026** (`python -m r7.check_markers`, résultat dans `results/marker_offsets.csv`) :
+  - dans les 7 séances, le découpage fourni suit exactement `Tech_Markup` (décalage de 0,0 s) ; les marqueurs `DIN_1` erronés s'en écartent de 36 à 108 ms au plus ;
+  - 3 essais n'ont pas de marqueur `DIN_1` (SOP01_SA rang 3, SOP02_SA rang 1, SOP02_SC rang 5), mais `Tech_Markup` les couvre ; aucun essai n'a de découpage invérifiable ;
+  - **décision** (règle de l'ADR 0002 appliquée sans changement) : aucune séance exclue, les 540 essais sont gardés. L'analyse de sensibilité sans les 7 séances reste prévue.
 - Le signal ECG est **inversé** pour tous les sujets sauf SOP4 : il faut corriger la polarité avant de détecter les pics R.
 - La voie 31 est placée entre les yeux, les voies 91 et 216 sous les oreilles. Ce sont des candidates pour un EOG approximatif.
 
