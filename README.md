@@ -17,7 +17,10 @@ Prérequis : Python 3.11 ou plus récent.
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+pip install -e .
 ```
+
+La dernière commande rend le paquet `r7` (dans `src/`) importable depuis n'importe où.
 
 Sous macOS ou Linux, la commande d'activation est `source .venv/bin/activate`.
 
@@ -42,7 +45,12 @@ Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez vot
 
 ## Reproduire les résultats
 
-Les commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.
+| Commande | Effet |
+|---|---|
+| `pytest` | Tests (ceux qui demandent les données sont ignorés sans `configs/local.yaml`) |
+| `python -m r7.check_markers` | Vérifie le découpage des 60 séances (ADR 0002) et écrit `results/marker_offsets.csv` |
+
+D'autres commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.
 
 ## Citation des données
 

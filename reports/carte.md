@@ -2,7 +2,7 @@
 
 Article : Perrin, Xu, Kroupi, Řeřábek, Ebrahimi (2015), *Multimodal Dataset for Assessment of Quality of Experience in Immersive Multimedia*, ACM MM, p. 1007–1010. Les pages citées ci-dessous renvoient au PDF de 4 pages.
 
-Statut : **brouillon J1**. Les éléments marqués « à compléter » ou « à valider » attendent l'ouverture des données ou l'avis de l'enseignant.
+Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « Notre choix » ont été arrêtés le 21/11/2026. Le vocabulaire est défini dans `CONTEXT.md`, et les décisions difficiles à défaire sont dans `docs/adr/`.
 
 ## 0. Type de reproduction
 
@@ -53,14 +53,14 @@ Statut : **brouillon J1**. Les éléments marqués « à compléter » ou « à 
 
 | Étape | Dans l'article | Notre choix, s'il manque une information |
 |---|---|---|
-| Sujets, sessions, exclusions | **Décrit** (p. 2) : 20 sujets (8 femmes, 12 hommes, 18–30 ans) ; une visite d'environ 2 h en 3 séances séparées par 10 min de pause ; 27 essais par sujet. Aucun sujet exclu ; aucune note aberrante détectée (p. 2–3, BT.500). | Vérifier que les 20 × 27 essais sont présents ; consigner toute exclusion dans le journal des décisions. |
-| Unité d'observation | **Décrit implicitement** (p. 4) : un essai = une vidéo d'une minute, soit 540 essais. | Unité de classification : l'essai. Unité de conclusion et d'incertitude : **le sujet** (n = 20). |
-| Cible et labels | **Décrit** (p. 2, tableau 1) : niveau d'immersion imposé ; bas = sans son, QP 36, SD ; moyen = stéréo, QP 20, HD ; haut = 5.1, QP 20, UHD. Les notes subjectives (5 critères de 1 à 9) existent mais ne servent pas de cible. | Cible = niveau imposé, comme dans l'article. Noter que le son, la compression et la résolution changent ensemble. |
-| Prétraitement et artefacts | **Incomplet** (p. 3) : Butterworth d'ordre 4 entre 3 et 47 Hz ; 19 voies 10-20 parmi 256, sans liste ; ICA pour les yeux, sans critère de rejet ; la ligne de base de 10 s sert à « retirer les variations sans lien avec le stimulus » (p. 2), sans formule. Pour l'ECG, VFC rééchantillonnée à 4 Hz ; pour la respiration, débruitage par ondelettes. | À valider : correspondance EGI 256 vers 19 voies 10-20 publiée et déclarée ; filtre à phase nulle hors ligne ; correction de ligne de base = rapport ou différence entre la puissance pendant la vidéo et pendant la ligne de base ; ICA ajustée par sujet. |
-| Features et normalisation | **Incomplet** (p. 3) : Granger linéaire entre paires de voies, puis features de réseau (longueur de chemin, efficacité globale et locale, clustering). VFC : moyenne, variance, fréquence cardiaque, LF 0,03–0,12 Hz, HF 0,12–0,49 Hz. Respiration : fréquence et puissance entre 0,1 et 0,4 Hz. Normalisation **absente**. | Objectif minimal : puissances de bande EEG (thêta, alpha, bêta, gamma) sur les 19 voies, corrigées par la ligne de base, avec les features VFC et respiratoires de l'article. Standardisation apprise sur l'apprentissage seulement, dans un Pipeline. |
-| Modèle et hyperparamètres | **Incomplet** (p. 4) : SVM RBF à 3 classes. C et gamma ne sont pas donnés ; gamma est « choisi par validation croisée sur un pli ». | SVM RBF ; recherche de C et gamma par validation croisée **imbriquée**, sur l'apprentissage seulement. |
-| Découpage apprentissage / test | **Incomplet** (p. 4) : dix plis ; regroupement par sujet non précisé. | (a) Dix plis stratifiés « comme l'article », essais mélangés, pour comparer au tableau 3. (b) Découpage par sujet (GroupKFold à 10 plis, soit 2 sujets par pli, ou leave-one-subject-out). Les deux sur les mêmes graines. |
-| Métrique et agrégation | **Décrit en partie** (p. 4) : matrice de confusion cumulée sur les 540 prédictions, accuracy. | Matrice cumulée comme l'article, plus accuracy équilibrée par sujet avec moyenne, écart type et IC 95 % sur les 20 sujets. |
+| Sujets, sessions, exclusions | **Décrit** (p. 2) : 20 sujets (8 femmes, 12 hommes, 18–30 ans) ; une visite d'environ 2 h en 3 séances séparées par 10 min de pause ; 27 essais par sujet. Aucun sujet exclu ; aucune note aberrante détectée (p. 2–3, BT.500). L'article ne mentionne pas les 7 séances à marqueurs erronés signalées par le README du jeu. | Les 540 essais, sauf une séance à marqueurs erronés dont le décalage dépasse 1 s (ADR 0002). Analyse de sensibilité sans les 7 séances. Chaque exclusion est consignée dans le journal. |
+| Unité d'observation | **Décrit implicitement** (p. 4) : un essai = une vidéo d'une minute, soit 540 essais. | **Une ligne par essai**, sans découpage en fenêtres pour éviter la pseudo-réplication. Unité de conclusion et d'incertitude : **le sujet** (n = 20). |
+| Cible et labels | **Décrit** (p. 2, tableau 1) : niveau d'immersion imposé ; bas = sans son, QP 36, SD ; moyen = stéréo, QP 20, HD ; haut = 5.1, QP 20, UHD. Les notes subjectives (5 critères de 1 à 9) existent mais ne servent pas de cible. | Cible = **niveau imposé**, lu dans `Stimuli/Permutations`. La note d'immersion (Q4) est réservée à l'extension. Le son, la compression et la résolution changent ensemble : un effet ne peut pas être attribué à l'un des trois. |
+| Prétraitement et artefacts | **Incomplet** (p. 3) : Butterworth d'ordre 4 entre 3 et 47 Hz ; 19 voies 10-20 parmi 256, sans liste ; ICA pour les yeux, sans critère de rejet ; la ligne de base de 10 s sert à « retirer les variations sans lien avec le stimulus » (p. 2), sans formule. Pour l'ECG, VFC rééchantillonnée à 4 Hz ; pour la respiration, débruitage par ondelettes. | Butterworth d'ordre 4 entre 3 et 47 Hz, à phase nulle (hors ligne). Re-référencement à la moyenne des électrodes valides, puis extraction des 19 voies selon une correspondance EGI vers 10-20 publiée dans le dépôt (ADR 0003). Une voie dont l'impédance dépasse 50 kΩ est interpolée par splines sphériques, et c'est noté dans le journal. **Pas d'ICA** dans le pipeline minimal (écart déclaré) ; une ICA automatique par séance, guidée par l'électrode 31, reste une variante possible. ECG : polarité corrigée (inversée chez tous les sujets sauf SOP4). |
+| Features et normalisation | **Incomplet** (p. 3) : Granger linéaire entre paires de voies, puis features de réseau (longueur de chemin, efficacité globale et locale, clustering). VFC : moyenne, variance, fréquence cardiaque, LF 0,03–0,12 Hz, HF 0,12–0,49 Hz. Respiration : fréquence et puissance entre 0,1 et 0,4 Hz. Normalisation **absente**. | Objectif minimal (écart déclaré par rapport à Granger) : puissance thêta (4–8 Hz), alpha (8–13 Hz), bêta (13–30 Hz) et gamma (30–47 Hz) sur les 19 voies, en **log-rapport à la ligne de base**, soit 76 features. On y ajoute les features VFC et respiratoires de l'article, sur les deux ceintures. Toutes sont concaténées. Standardisation apprise sur l'apprentissage seulement, dans un Pipeline. Pas de normalisation par sujet. |
+| Modèle et hyperparamètres | **Incomplet** (p. 4) : SVM RBF à 3 classes. C et gamma ne sont pas donnés ; gamma est « choisi par validation croisée sur un pli ». | Échelle de baselines évaluées sur les mêmes plis : classe majoritaire, arbre de profondeur 1, régression logistique multinomiale, puis SVM RBF. Le choix de C et gamma se fait par validation croisée **imbriquée**, sur l'apprentissage seulement. |
+| Découpage apprentissage / test | **Incomplet** (p. 4) : dix plis ; regroupement par sujet non précisé. | (a) **Découpage comme l'article** : dix plis stratifiés, essais mélangés, répétés 5 fois avec des graines fixées, uniquement pour comparer au tableau 3. (b) **Découpage par sujet**, pour la conclusion principale : GroupKFold à 10 plis de 2 sujets (ADR 0001). |
+| Métrique et agrégation | **Décrit en partie** (p. 4) : matrice de confusion cumulée sur les 540 prédictions, accuracy. | Matrice de confusion cumulée, comme l'article (pour la répétition médiane du découpage (a)). Accuracy équilibrée par sujet : moyenne et IC 95 % par bootstrap sur les 20 sujets. Comparaisons entre modèles appariées : test de Wilcoxon sur les 20 sujets, mêmes plis. |
 
 ## 4. Ce qui ne doit jamais passer de l'apprentissage au test
 
@@ -72,13 +72,17 @@ Statut : **brouillon J1**. Les éléments marqués « à compléter » ou « à 
   - l'ICA, si elle est ajustée sur plusieurs sujets à la fois (par sujet et sans label, elle reste acceptable).
 - La correction de ligne de base reste à l'intérieur d'un essai : elle ne crée pas de fuite.
 
-Risques à tester (J4) :
+Risques identifiés. Sont testés à J4 : n° 1 (faiblesse principale) et n° 3 (test complémentaire). Les n° 2 et 4 iront dans les limites du rapport.
 1. Essais d'un même sujet répartis entre apprentissage et test dans les dix plis de l'article.
 2. Réglage de gamma « sur un pli », peut-être sur le test.
 3. **Présentation par blocs**, confirmée par les fichiers `Permutations` : dans chaque séance, les 3 essais d'un même niveau se suivent. Séance A : bas, bas, bas, moyen ×3, haut ×3 ; séance B : moyen ×3, bas ×3, haut ×3 ; séance C : haut ×3, moyen ×3, bas ×3. Seul l'ordre à l'intérieur d'un bloc et le choix des séquences varient. Conséquences :
    - des essais voisins dans le temps partagent à la fois le label et l'état du signal (dérive, impédances, vigilance). Un découpage aléatoire peut donc exploiter cette proximité, même sans fuite entre sujets ;
    - le niveau haut arrive en fin de séance dans 2 séances sur 3 : il est en partie confondu avec la fatigue.
-   - Tests possibles : laisser une séance entière de côté par sujet, ou prédire la position dans la séance au lieu du niveau.
+   - Test retenu : prédire la **position du bloc** (début, milieu ou fin) avec les mêmes features et le même découpage par sujet. La piste « laisser une séance de côté » est citée dans les limites.
+
+**Règle de conclusion pour le risque n° 1**, fixée avant le calcul : le mélange des sujets gonfle le score si l'accuracy équilibrée par sujet est plus haute d'au moins 5 points avec le découpage comme l'article qu'avec le découpage par sujet, avec un test de Wilcoxon apparié à p < 0,05 sur 20 sujets. Sinon, on conclut que l'effet n'est pas démontré.
+
+**Extension prévue** (pré-enregistrement détaillé à J4) : prédire la note d'immersion ressentie (Q4) plutôt que le niveau imposé.
 4. Le niveau bas est le seul sans son : une feature auditive suffit peut-être à le séparer.
 
 ## 5. Première baseline et premier temps de calcul

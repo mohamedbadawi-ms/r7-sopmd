@@ -19,6 +19,7 @@ cycler==0.12.1
 debugpy==1.8.22
 decorator==5.3.2
 defusedxml==0.7.1
+et_xmlfile==2.0.0
 executing==2.3.0
 fastjsonschema==2.22.3
 fonttools==4.68.0
@@ -70,6 +71,7 @@ neurokit2==0.3.0
 notebook==7.6.5
 notebook_shim==0.2.4
 numpy==2.5.5
+openpyxl==3.1.5
 packaging==26.3
 pandas==3.1.1
 pandocfilters==1.5.1
@@ -92,6 +94,7 @@ PyWavelets==1.10.0
 pywinpty==3.1.2
 PyYAML==6.0.4
 pyzmq==27.3.0
+-e git+https://github.com/mohamedbadawi-ms/r7-sopmd.git@6bd49e9d3c3d5bac277b6e770bbe5f7d2929b5bb#egg=r7
 referencing==0.37.0
 requests==2.34.2
 rfc3339-validator==0.1.4
