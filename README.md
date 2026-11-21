@@ -1,0 +1,50 @@
+# R7 – Immersion et généralisation (SoPMD)
+
+Projet de l'ECUE DMI-BCI (EPISEN ITS3) : reproduction partielle de Perrin et al. (2015),
+*Multimodal Dataset for Assessment of Quality of Experience in Immersive Multimedia*, ACM MM.
+
+Question de la fiche : le modèle apprend-il un niveau de stimulation, un ressenti, un contenu,
+ou la signature du sujet ?
+
+Résultat visé : tableau 3 de l'article (p. 4), SVM RBF à 3 classes, 540 essais
+(20 sujets × 27 essais), 299 bonnes prédictions, soit 55,37 % (hasard : 33 %).
+
+## Installation
+
+Prérequis : Python 3.11 ou plus récent.
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Sous macOS ou Linux, la commande d'activation est `source .venv/bin/activate`.
+
+## Données
+
+Les données ne sont pas dans le dépôt : voir `data/README.md`.
+Le chemin vers le jeu de données se règle dans `configs/local.yaml`, qui n'est pas versionné.
+Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez votre chemin.
+
+## Organisation du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `data/` | instructions et scripts de récupération ; jamais les données elles-mêmes |
+| `src/r7/` | code du pipeline (chargement, prétraitement, features, modèles, évaluation) |
+| `configs/` | paramètres des expériences (`local.yaml` reste sur votre machine) |
+| `notebooks/` | exploration des données |
+| `tests/` | tests automatiques, notamment contre les fuites entre apprentissage et test |
+| `results/` | résultats bruts sauvegardés (prédictions, scores par pli et par sujet) |
+| `figures/` | figures du rapport, régénérées par une commande |
+| `reports/` | carte de reproductibilité, protocole, écarts, extension, rapport |
+
+## Reproduire les résultats
+
+Les commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.
+
+## Citation des données
+
+A.-F. Perrin, H. Xu, E. Kroupi, M. Řeřábek, T. Ebrahimi, « Multimodal Dataset for Assessment
+of Quality of Experience in Immersive Multimedia », ACM Multimedia 2015.

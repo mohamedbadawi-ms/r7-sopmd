@@ -1,0 +1,44 @@
+# Données : jamais dans le dépôt (licence recherche, ~40 Go)
+data/raw/
+data/interim/
+data/processed/
+*.mff
+*.raw
+*.edf
+*.bdf
+*.fif
+*.set
+*.fdt
+*.mat
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Configuration locale et identifiants
+configs/local.yaml
+.env
+*.credentials
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Gros fichiers intermédiaires (les résultats légers restent versionnés)
+results/cache/
+*.npy
+*.npz
+*.pkl

@@ -1,0 +1,3 @@
+# Copier ce fichier vers configs/local.yaml (non versionné) et adapter le chemin.
+# Dossier qui contient Dataset1 une fois extrait.
+data_root: "C:/chemin/vers/SoPMD/Dataset1"

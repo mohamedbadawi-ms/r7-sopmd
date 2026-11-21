@@ -1,0 +1,11 @@
+# Versions minimales ; les versions exactes utilisées seront figées dans requirements-lock.txt (pip freeze)
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+mne>=1.6
+neurokit2>=0.2.7
+matplotlib>=3.8
+pyyaml>=6.0
+jupyter>=1.0
+pytest>=8.0
