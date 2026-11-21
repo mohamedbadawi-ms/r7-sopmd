@@ -25,10 +25,29 @@ Statut : **brouillon J1**. Les éléments marqués « à compléter » ou « à 
 ## 2. Données
 
 - **Nom et version** : SoPMD, Dataset1 (EPFL MMSPG). Copie fournie par l'enseignant via FileSender.
-- **Fichier téléchargé et ouvert** : à compléter (non, en cours d'extraction au 21/11/2026).
-- **Taille** : environ 13,6 Go pour l'archive reçue ; environ 40,4 Go annoncés par l'EPFL pour Dataset1 et Dataset2 réunis.
-- **Licence** : usage recherche, sans distribution commerciale, citation demandée. Les données ne sont pas redistribuées dans le dépôt, et les identifiants d'accès n'y figurent pas.
-- **Format, voies, marqueurs** : à compléter.
+- **Fichier téléchargé et ouvert** : **oui**, le 21/11/2026 : `SOP03/SOP03_SA.seg.mat` (334 Mo), lu avec `scipy.io.loadmat`.
+- **Taille** : environ 13,6 Go pour l'archive reçue ; une fois extraite, 60 fichiers de signaux de 334 Mo, soit environ 20 Go, plus les vidéos. L'EPFL annonce environ 40,4 Go pour Dataset1 et Dataset2 réunis.
+- **Licence** : usage recherche, sans distribution commerciale, citation demandée (`README.txt` du jeu). Les données ne sont pas redistribuées dans le dépôt, et les identifiants d'accès n'y figurent pas.
+
+### Structure observée (README du jeu et ouverture d'un fichier)
+
+- `EEG_ECG_Respiration_data/SOPxx/SOPxx_S{A,B,C}.seg.mat` : 20 sujets × 3 séances, au format MAT v5 exporté par Net Station 4.0.
+- Chaque fichier contient une cellule `SOPxx_SYseg` de 3 × 9, avec une colonne par essai dans l'**ordre de présentation** :
+  - ligne 1 : EEG, 257 × 17 500 (256 électrodes, plus la référence en voie 257, qui vaut 0) ;
+  - ligne 2 : un libellé générique (`firs_Segment1` à `firs_Segment9`) ;
+  - ligne 3 : 8 voies périphériques × 17 500. L'ECG est en voie 3 ; Resp1 (thorax) en voie 5 ; Resp2 (abdomen) en voie 6.
+- 17 500 échantillons à 250 Hz, soit 70 s : 10 s de ligne de base (échantillons 1 à 2 500), puis 60 s de vidéo. Les essais sont **déjà segmentés**.
+- Les signaux sont **bruts** : pas de filtre, avec un décalage continu important (par exemple −13 600 µV sur une voie).
+- `Impedances_0` contient l'impédance de chaque électrode ; une électrode est jugée valide sous 50 kΩ. Pour SOP03_SA, 4 électrodes sur 257 dépassent ce seuil.
+- `DIN_1` contient les marqueurs de début de vidéo (FING), placés à l'échantillon 2 501.
+- **Les labels ne sont pas dans les fichiers de signaux.** Le niveau de chaque essai se lit dans `Stimuli/Permutations/PermutationsY.mat` (9 × 20 : colonne = sujet, ligne = rang de présentation). Le préfixe du nom de fichier donne le niveau : `NA_LQ_SD` = bas, `SA_HQ_HD` = moyen, `5A_HQ_UD` = haut. La séquence est indiquée par `C1` à `C9`.
+- `SubjectiveRatings/SubjectiveRatings.xlsx` contient un onglet par sujet, avec 5 notes par essai dans l'ordre de présentation (vérifié pour SOP3). Q1 = contenu apprécié, Q2 = qualité vidéo, Q3 = audio, Q4 = **immersion ressentie**, Q5 = conscience de l'environnement. On y trouve aussi des informations sur les sujets (âge, latéralité, fatigue, café…).
+
+### Points d'attention signalés par le README du jeu
+
+- 7 fichiers ont des marqueurs FING erronés : SOP1_SA, SOP1_SC, SOP2_SA, SOP2_SC, SOP4_SB, SOP17_SC et SOP18_SB. Les bons marqueurs sont dans `Tech_Markup`. **À vérifier** : la segmentation fournie pour ces fichiers est-elle correcte ?
+- Le signal ECG est **inversé** pour tous les sujets sauf SOP4 : il faut corriger la polarité avant de détecter les pics R.
+- La voie 31 est placée entre les yeux, les voies 91 et 216 sous les oreilles. Ce sont des candidates pour un EOG approximatif.
 
 ## 3. Le pipeline
 
@@ -56,13 +75,20 @@ Statut : **brouillon J1**. Les éléments marqués « à compléter » ou « à 
 Risques à tester (J4) :
 1. Essais d'un même sujet répartis entre apprentissage et test dans les dix plis de l'article.
 2. Réglage de gamma « sur un pli », peut-être sur le test.
-3. Ordre des niveaux fixé dans chaque séance (bas-moyen-haut, puis moyen-bas-haut, puis haut-moyen-bas, p. 2) : le niveau est confondu avec la position dans l'expérience.
+3. **Présentation par blocs**, confirmée par les fichiers `Permutations` : dans chaque séance, les 3 essais d'un même niveau se suivent. Séance A : bas, bas, bas, moyen ×3, haut ×3 ; séance B : moyen ×3, bas ×3, haut ×3 ; séance C : haut ×3, moyen ×3, bas ×3. Seul l'ordre à l'intérieur d'un bloc et le choix des séquences varient. Conséquences :
+   - des essais voisins dans le temps partagent à la fois le label et l'état du signal (dérive, impédances, vigilance). Un découpage aléatoire peut donc exploiter cette proximité, même sans fuite entre sujets ;
+   - le niveau haut arrive en fin de séance dans 2 séances sur 3 : il est en partie confondu avec la fatigue.
+   - Tests possibles : laisser une séance entière de côté par sujet, ou prédire la position dans la séance au lieu du niveau.
 4. Le niveau bas est le seul sans son : une feature auditive suffit peut-être à le séparer.
 
 ## 5. Première baseline et premier temps de calcul
 
 - **Baselines prévues** : classe majoritaire (33 %), règle simple sur une feature avec seuil appris sur l'apprentissage, régression logistique, puis SVM RBF.
-- **Temps mesuré sur un sujet** : à compléter (lecture d'un fichier, prétraitement, features).
+- **Temps mesuré** (21/11/2026, sur une séance, SOP03_SA, dans un environnement de test et pas encore sur le PC du groupe) :
+  - lecture du fichier : 0,3 s ;
+  - filtre de Butterworth d'ordre 4 entre 3 et 47 Hz, puis Welch, sur les 256 voies et les 9 essais : 2,6 s.
+  - Estimation pour le jeu complet (60 fichiers) : quelques minutes. Le volume n'est pas un obstacle : le coût sera surtout dans l'ICA et dans Granger, s'il est tenté.
+- À refaire sur le PC du groupe, avec `src/` une fois écrit.
 
 ## 6. Plan B
 
