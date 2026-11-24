@@ -49,7 +49,13 @@ Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « N
   - dans les 7 séances, le découpage fourni suit exactement `Tech_Markup` (décalage de 0,0 s) ; les marqueurs `DIN_1` erronés s'en écartent de 36 à 108 ms au plus ;
   - 3 essais n'ont pas de marqueur `DIN_1` (SOP01_SA rang 3, SOP02_SA rang 1, SOP02_SC rang 5), mais `Tech_Markup` les couvre ; aucun essai n'a de découpage invérifiable ;
   - **décision** (règle de l'ADR 0002 appliquée sans changement) : aucune séance exclue, les 540 essais sont gardés. L'analyse de sensibilité sans les 7 séances reste prévue.
-- Le signal ECG est **inversé** pour tous les sujets sauf SOP4 : il faut corriger la polarité avant de détecter les pics R.
+- Le signal ECG est **inversé** pour tous les sujets sauf SOP4 (README) : il faut corriger la polarité avant de détecter les pics R. **Vérifié le 21/11/2026** (`python -m r7.eda`, asymétrie de l'ECG filtré entre 5 et 30 Hz, `results/session_quality.csv`) : le README est conforme pour 57 séances sur 60. **SOP13 n'est pas inversé non plus** (asymétrie de +3,0 à +3,1 sur ses 3 séances, comme SOP4). SOP14 a une asymétrie très faible (−0,3 à −0,4), donc un ECG à inspecter avant d'en tirer la variabilité cardiaque. **Décision à prendre** (J2) : déterminer la polarité à partir des données plutôt que du README, et le déclarer.
+
+### Qualité des séances (21/11/2026, `results/session_quality.csv`)
+
+- Électrodes au-dessus de 50 kΩ : médiane de 5 sur 256 par séance (de 0 à 21). Parmi les 19 voies 10-20, seules **P4 dans SOP03_SC** et **F8 dans SOP14_SA** sont concernées. Elles seront interpolées.
+- Aucune voie plate.
+- Lecture et prétraitement des 60 séances : 95 s sur le PC du groupe.
 - La voie 31 est placée entre les yeux, les voies 91 et 216 sous les oreilles. Ce sont des candidates pour un EOG approximatif.
 
 ## 3. Le pipeline
