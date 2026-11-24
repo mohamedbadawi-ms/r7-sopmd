@@ -49,6 +49,8 @@ Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez vot
 |---|---|
 | `pytest` | Tests (ceux qui demandent les données sont ignorés sans `configs/local.yaml`) |
 | `python -m r7.check_markers` | Vérifie le découpage des 60 séances (ADR 0002) et écrit `results/marker_offsets.csv` |
+| `python -m r7.eda` | Qualité des 60 séances (`results/session_quality.csv`) et spectres descriptifs (cache), à lancer avant le notebook |
+| `jupyter lab notebooks/01_exploration.ipynb` | Exploration : plan, notes, qualité, spectres ; figures dans `figures/` |
 
 D'autres commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.
 

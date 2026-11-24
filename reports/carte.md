@@ -49,7 +49,7 @@ Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « N
   - dans les 7 séances, le découpage fourni suit exactement `Tech_Markup` (décalage de 0,0 s) ; les marqueurs `DIN_1` erronés s'en écartent de 36 à 108 ms au plus ;
   - 3 essais n'ont pas de marqueur `DIN_1` (SOP01_SA rang 3, SOP02_SA rang 1, SOP02_SC rang 5), mais `Tech_Markup` les couvre ; aucun essai n'a de découpage invérifiable ;
   - **décision** (règle de l'ADR 0002 appliquée sans changement) : aucune séance exclue, les 540 essais sont gardés. L'analyse de sensibilité sans les 7 séances reste prévue.
-- Le signal ECG est **inversé** pour tous les sujets sauf SOP4 (README) : il faut corriger la polarité avant de détecter les pics R. **Vérifié le 21/11/2026** (`python -m r7.eda`, asymétrie de l'ECG filtré entre 5 et 30 Hz, `results/session_quality.csv`) : le README est conforme pour 57 séances sur 60. **SOP13 n'est pas inversé non plus** (asymétrie de +3,0 à +3,1 sur ses 3 séances, comme SOP4). SOP14 a une asymétrie très faible (−0,3 à −0,4), donc un ECG à inspecter avant d'en tirer la variabilité cardiaque. **Décision à prendre** (J2) : déterminer la polarité à partir des données plutôt que du README, et le déclarer.
+- Le signal ECG est **inversé** pour tous les sujets sauf SOP4 (README) : il faut corriger la polarité avant de détecter les pics R. **Vérifié le 21/11/2026** (`python -m r7.eda`, asymétrie de l'ECG filtré entre 5 et 30 Hz, `results/session_quality.csv`) : le README est conforme pour 57 séances sur 60. **SOP13 n'est pas inversé non plus** (asymétrie de +3,0 à +3,1 sur ses 3 séances, comme SOP4). SOP14 a une asymétrie très faible (−0,3 à −0,4), donc un ECG à inspecter avant d'en tirer la variabilité cardiaque. **Décision (24/11/2026)** : la polarité est déterminée à partir des données (signe de l'asymétrie, `r7.features.ecg_polarity`) et non du README. Inspection de SOP14 : son ECG est propre mais **biphasique** (lobes positif et négatif de même taille, d'où l'asymétrie proche de 0). Les instants des battements sont les mêmes quel que soit le lobe retenu. On contrôle que les intervalles RR sont plausibles (entre 0,33 et 1,5 s) pour chaque essai.
 
 ### Qualité des séances (21/11/2026, `results/session_quality.csv`)
 
@@ -70,6 +70,13 @@ Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « N
 | Modèle et hyperparamètres | **Incomplet** (p. 4) : SVM RBF à 3 classes. C et gamma ne sont pas donnés ; gamma est « choisi par validation croisée sur un pli ». | Échelle de baselines évaluées sur les mêmes plis : classe majoritaire, arbre de profondeur 1, régression logistique multinomiale, puis SVM RBF. Le choix de C et gamma se fait par validation croisée **imbriquée**, sur l'apprentissage seulement. |
 | Découpage apprentissage / test | **Incomplet** (p. 4) : dix plis ; regroupement par sujet non précisé. | (a) **Découpage comme l'article** : dix plis stratifiés, essais mélangés, répétés 5 fois avec des graines fixées, uniquement pour comparer au tableau 3. (b) **Découpage par sujet**, pour la conclusion principale : GroupKFold à 10 plis de 2 sujets (ADR 0001). |
 | Métrique et agrégation | **Décrit en partie** (p. 4) : matrice de confusion cumulée sur les 540 prédictions, accuracy. | Matrice de confusion cumulée, comme l'article (pour la répétition médiane du découpage (a)). Accuracy équilibrée par sujet : moyenne et IC 95 % par bootstrap sur les 20 sujets. Comparaisons entre modèles appariées : test de Wilcoxon sur les 20 sujets, mêmes plis. |
+
+### Écarts de calcul des features (J2, `src/r7/features.py`)
+
+- **Respiration** : l'article débruite par ondelettes ; nous utilisons un passe-bande de 0,05 à 1 Hz, puis une détection de pics (fréquence) et la puissance entre 0,1 et 0,4 Hz (Welch, fenêtres de 30 s).
+- **ECG** : les pics R sont détectés par seuil, après un filtre de 5 à 30 Hz. Les intervalles RR sont rééchantillonnés à 4 Hz, comme dans l'article. On en tire la moyenne et la variance des RR, la fréquence cardiaque, et la puissance LF et HF (en log).
+- **Ligne de base** : elle n'est utilisée que pour l'EEG (log-rapport). 10 s sont trop courtes pour estimer la variabilité cardiaque ou la respiration : leurs features sont calculées sur les 60 s de vidéo seulement.
+- **Interpolation** : les électrodes à plus de 50 kΩ sont interpolées par splines sphériques (MNE), après la référence moyenne calculée sans elles.
 
 ## 4. Ce qui ne doit jamais passer de l'apprentissage au test
 
