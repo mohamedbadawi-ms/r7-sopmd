@@ -108,7 +108,23 @@ Risques identifiés. Sont testés à J4 : n° 1 (faiblesse principale) et n° 3 
   - lecture du fichier : 0,3 s ;
   - filtre de Butterworth d'ordre 4 entre 3 et 47 Hz, puis Welch, sur les 256 voies et les 9 essais : 2,6 s.
   - Estimation pour le jeu complet (60 fichiers) : quelques minutes. Le volume n'est pas un obstacle : le coût sera surtout dans l'ICA et dans Granger, s'il est tenté.
-- À refaire sur le PC du groupe, avec `src/` une fois écrit.
+- Sur le PC du groupe (24/11/2026) : features des 540 essais en 150 s, baseline complète en environ 1 min.
+
+### Première baseline (24/11/2026, `python -m r7.baseline`, `results/baseline_scores.csv`)
+
+85 features (76 EEG, 5 ECG, 4 respiration). Accuracy équilibrée par sujet : moyenne sur 20 sujets, IC 95 % bootstrap. Pour le découpage comme l'article : moyenne ± écart type sur 5 graines.
+
+| Modèle | Découpage par sujet | Découpage comme l'article |
+|---|---|---|
+| Classe majoritaire | 0,333 | 0,333 |
+| Arbre à un seuil | 0,465 [0,430 ; 0,502] | 0,476 ± 0,005 |
+| Régression logistique | 0,535 [0,480 ; 0,589] | 0,544 ± 0,011 |
+| SVM RBF | 0,556 [0,502 ; 0,609] | 0,574 ± 0,020 |
+
+- **Reproduction** : avec le découpage comme l'article, l'accuracy globale du SVM est de 0,574, contre 0,554 dans l'article (tableau 3).
+- **Matrice de confusion** du SVM, découpage comme l'article (graine médiane, lignes = vrai) : bas 127/40/13, moyen 51/67/62, haut 23/44/113. La matrice est plus équilibrée que celle de l'article (bas 110/0/70, moyen 70/20/90, haut 11/0/169), mais le niveau moyen reste le moins bien reconnu (37 %).
+- **Premier regard** sur le risque n° 1 : l'écart entre les deux découpages est d'environ 2 points, sous le seuil de 5 points. Le test formel (Wilcoxon apparié) reste à faire à J4, avec la règle inchangée.
+- Le découpage par sujet ne neutralise pas le risque n° 3 (ordre par blocs) : une signature du moment dans la séance peut se généraliser d'un sujet à l'autre. Elle sera testée à J4.
 
 ## 6. Plan B
 
