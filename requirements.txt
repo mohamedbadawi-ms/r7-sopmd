@@ -2,6 +2,7 @@
 numpy>=1.26
 scipy>=1.11
 pandas>=2.1
+openpyxl>=3.1
 scikit-learn>=1.4
 mne>=1.6
 neurokit2>=0.2.7

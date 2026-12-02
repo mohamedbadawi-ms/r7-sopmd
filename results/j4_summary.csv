@@ -1,0 +1,4 @@
+experience,statistique,p,conclusion
+1 - mélange des sujets,écart moyen +1.8 points (comme l'article - par sujet),0.4936824876542105,effet non démontré
+2 - position du bloc (niveau bas),"accuracy équilibrée moyenne 0.444 (hasard 0,333)",0.005403565945450647,les features contiennent une signature du temps qui passe
+3 - note ressentie (extension),"MAE moyenne : modèle 1.207, référence 1.089",0.9998693466186523,"la physiologie suit le stimulus, pas le ressenti (au sens de ce test)"

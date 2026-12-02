@@ -20,11 +20,24 @@ Chaque écart est classé selon sa cause : **imposé** (l'article ne donne pas l
 | Séances à marqueurs erronés | Non mentionnées | Vérifiées : découpage correct, aucune exclusion (ADR 0002) ; analyse de sensibilité sans les 7 | Découvert | README du jeu | Voir `results/sensitivity_scores.csv` |
 | Ordre de présentation | Décrit (p. 2), mais pas discuté | Identifié comme confondant : niveaux présentés par blocs | Découvert | Fichiers `Permutations` | Testé à J4 (position du bloc) |
 
-## Résultats à reporter dans le rapport
+## Résultats (exécution du 29/11/2026)
 
-Les valeurs ci-dessous sont celles de `results/reproduction_table.csv`, à recopier après chaque nouvelle exécution :
+Source : `results/reproduction_table.csv` et `results/sensitivity_scores.csv`. Il faut mettre ce tableau à jour si les résultats sont régénérés.
 
-- accuracy globale du SVM : article 55,4 % ; nous, comme l'article, ___ ; nous, par sujet, ___ ;
-- rappel par niveau (bas, moyen, haut) : article 61 / 11 / 94 % ; nous ___ ;
-- nombre d'essais prédits « moyen » : article 20 ; nous ___ ;
-- sensibilité sans les 7 séances : ___ (p de Wilcoxon = ___).
+| Mesure (SVM RBF) | Article | Nous, comme l'article | Nous, par sujet |
+|---|---|---|---|
+| Accuracy globale (540 essais) | 55,4 % | 57,4 % (± 2,0 sur 5 graines) | 55,6 % |
+| Rappel « bas » | 61 % | 71 % | 78 % |
+| Rappel « moyen » | 11 % | 37 % | 29 % |
+| Rappel « haut » | 94 % | 63 % | 59 % |
+| Essais prédits « moyen » | 20 | 151 | 115 |
+
+**Lecture**
+
+1. **Le score global est reproduit** : 57,4 % contre 55,4 %, soit un écart d'environ un écart type entre graines.
+2. **Mais la répartition des erreurs diffère.** L'article prédit « haut » pour 61 % des essais et « moyen » presque jamais (20 essais). Notre modèle répartit ses prédictions sur les trois niveaux. Nous reproduisons donc le *niveau* de performance, pas la *structure* de la matrice. Explications possibles, non vérifiables avec les informations de l'article : des features différentes (Granger contre puissances spectrales), ou un réglage du SVM qui favorise une classe.
+3. **Le niveau bas est le mieux reconnu** (78 % par sujet). C'est le seul sans son : ce résultat est compatible avec l'hypothèse qu'une partie du signal vient de l'absence d'audio, plutôt que de l'immersion elle-même.
+4. **En découpage par sujet, le niveau moyen est surtout confondu avec le bas** (41 % des essais moyens prédits « bas »), alors que dans l'article il était surtout confondu avec le haut (50 %).
+5. **Par sujet**, l'accuracy équilibrée va de 37 % à 78 % ; les 20 sujets sont au-dessus du hasard, et la moyenne vaut 55,6 % [IC 95 % : 50,2 ; 60,9]. Pour certains sujets (S5, S14), le score chute nettement quand le modèle ne les a jamais vus (de 67 à 41 %, et de 58 à 41 %). Pour eux, la signature individuelle aide le modèle quand leurs essais sont mélangés. Pour la moyenne, le test formel est prévu à J4.
+
+**Analyse de sensibilité** (découpage par sujet, sans les 7 séances à marqueurs erronés, soit 477 essais) : SVM à 53,8 % [49,8 ; 57,8] contre 55,6 % ; régression logistique à 50,5 % contre 53,5 %. Les différences ne sont pas significatives (Wilcoxon apparié sur 20 sujets : p = 0,33 pour le SVM, p = 0,20 pour la régression logistique). La légère baisse est attendue, puisqu'on retire aussi 12 % des données d'apprentissage. **La conclusion ne dépend donc pas de ces séances.**

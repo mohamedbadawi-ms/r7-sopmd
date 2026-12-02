@@ -21,4 +21,8 @@ Usage recherche uniquement : utilisation, copie, modification et distribution au
 
 ## Contenu observé
 
-À compléter après ouverture d'un premier fichier (jalon J1) : format, arborescence, voies, marqueurs d'événements, taille.
+Voir `reports/carte.md`, section 2 : arborescence, format `.seg.mat`, voies, lecture des labels via `Stimuli/Permutations`, fichiers à marqueurs erronés et ECG inversé.
+
+Dans `configs/local.yaml`, `data_root` doit pointer vers le dossier qui contient `EEG_ECG_Respiration_data/`, `Stimuli/` et `SubjectiveRatings/`. Par exemple : `C:/Users/Utilisateur/Downloads/Dataset1/Dataset1`.
+
+Le dossier `__MACOSX/` créé par l'archive est inutile et peut être supprimé.

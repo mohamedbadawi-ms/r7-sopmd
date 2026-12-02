@@ -53,6 +53,7 @@ Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez vot
 | `python -m r7.features` | Features des 540 essais (EEG, ECG, respiration) dans `results/cache/features.csv` |
 | `python -m r7.baseline` | Première baseline : 4 modèles × 2 découpages, scores dans `results/baseline_*.csv` |
 | `python -m r7.reproduction` | J3 : tableau article contre reproduction, figures `figures/j3_*.png`, analyse de sensibilité |
+| `python -m r7.j4` | J4 : les 3 expériences pré-enregistrées (`reports/preregistration.md`), conclusions dans `results/j4_summary.csv` |
 | `jupyter lab notebooks/01_exploration.ipynb` | Exploration : plan, notes, qualité, spectres ; figures dans `figures/` |
 
 D'autres commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.

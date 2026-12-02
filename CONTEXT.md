@@ -41,3 +41,33 @@ _À éviter_ : IL (sauf pour citer l'article), sens de présence, immersivité
 **Note d'immersion** :
 La réponse du sujet à la question 4 (« À quel point vous êtes-vous senti immergé ? »), sur une échelle de 1 à 9, donnée après chaque essai. C'est un ressenti, à distinguer du niveau imposé.
 _À éviter_ : SoP, score d'immersion, label subjectif
+
+**Position du bloc** :
+Le rang d'un bloc dans sa séance : début, milieu ou fin. Cible du test sur l'ordre de présentation, qui permet de savoir si le modèle lit le temps qui passe plutôt que le niveau.
+_À éviter_ : ordre, rang de l'essai
+
+## Évaluation
+
+**Découpage comme l'article** :
+Dix plis stratifiés tirés au hasard parmi les essais. Les essais d'un même sujet peuvent se retrouver à la fois en apprentissage et en test. Ce découpage sert uniquement à comparer nos résultats au tableau 3.
+_À éviter_ : validation croisée classique, split aléatoire
+
+**Découpage par sujet** :
+Dix plis de 2 sujets chacun. Tous les essais d'un sujet sont soit en apprentissage, soit en test. C'est le découpage de la conclusion principale.
+_À éviter_ : split inter-sujet, cross-subject
+
+**Référence « niveau seul »** :
+Pour l'extension (note d'immersion), une prédiction qui ne connaît que le niveau imposé : pour chaque niveau, la note moyenne observée chez les sujets d'apprentissage. Un modèle physiologique n'apporte une information sur le ressenti que s'il fait mieux qu'elle.
+_À éviter_ : baseline, modèle nul
+
+**Pré-enregistrement** :
+Le document qui fixe, avant tout calcul, l'hypothèse, la modification, la référence, la métrique et la règle de conclusion d'une expérience (`reports/preregistration.md`). Il est versionné dans un commit antérieur au code qui l'exécute.
+_À éviter_ : protocole, plan d'expérience
+
+**Signature temporelle** :
+L'information contenue dans les features sur le moment de l'essai dans la séance (dérive du signal, fatigue, séchage du gel), indépendamment du niveau d'immersion. Mise en évidence par la prédiction de la position du bloc sur les seuls essais de niveau bas.
+_À éviter_ : dérive (qui n'en est qu'une cause possible), effet d'ordre
+
+**Accuracy équilibrée par sujet** :
+La moyenne des rappels des trois niveaux, calculée sur les essais de test d'un seul sujet. On obtient 20 valeurs, une par sujet, sur lesquelles reposent l'incertitude et les comparaisons appariées.
+_À éviter_ : score, précision

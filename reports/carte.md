@@ -2,7 +2,7 @@
 
 Article : Perrin, Xu, Kroupi, Řeřábek, Ebrahimi (2015), *Multimodal Dataset for Assessment of Quality of Experience in Immersive Multimedia*, ACM MM, p. 1007–1010. Les pages citées ci-dessous renvoient au PDF de 4 pages.
 
-Statut : **J1, à faire valider par l'enseignant**. Les choix de la colonne « Notre choix » ont été arrêtés le 21/11/2026. Le vocabulaire est défini dans `CONTEXT.md`, et les décisions difficiles à défaire sont dans `docs/adr/`.
+Statut : **J1 validé par l'enseignant** (séance du 25/11/2026). Les choix de la colonne « Notre choix » ont été arrêtés le 21/11/2026. Le vocabulaire est défini dans `CONTEXT.md`, et les décisions difficiles à défaire sont dans `docs/adr/`.
 
 ## 0. Type de reproduction
 
