@@ -45,6 +45,14 @@ Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez vot
 
 ## Reproduire les résultats
 
+**Tableau principal en une commande** : `python -m r7.figures tableau` (lu dans `results/`, sans recalcul).
+
+**Tout relancer** (données → features → modèles → figures, environ 6 à 8 min) : `python -m r7.run_all`. Cette commande chronomètre chaque étape (`results/timings.csv`) et régénère `reports/annexe_reproductibilite.md`.
+
+**Régénérer une figure du rapport sans réentraîner** (soutenance) : `python -m r7.figures list`, puis `python -m r7.figures <nom>`.
+
+Détail des étapes :
+
 | Commande | Effet |
 |---|---|
 | `pytest` | Tests (ceux qui demandent les données sont ignorés sans `configs/local.yaml`) |
@@ -53,10 +61,12 @@ Copiez `configs/local.example.yaml` vers `configs/local.yaml`, puis indiquez vot
 | `python -m r7.features` | Features des 540 essais (EEG, ECG, respiration) dans `results/cache/features.csv` |
 | `python -m r7.baseline` | Première baseline : 4 modèles × 2 découpages, scores dans `results/baseline_*.csv` |
 | `python -m r7.reproduction` | J3 : tableau article contre reproduction, figures `figures/j3_*.png`, analyse de sensibilité |
+| `python -m r7.figures prepare` | Résumés d'exploration dans `results/` (à relancer après `r7.eda`) |
+| `python -m r7.figures all` | Toutes les figures du rapport, depuis `results/`, sans réentraînement |
 | `python -m r7.j4` | J4 : les 3 expériences pré-enregistrées (`reports/preregistration.md`), conclusions dans `results/j4_summary.csv` |
 | `jupyter lab notebooks/01_exploration.ipynb` | Exploration : plan, notes, qualité, spectres ; figures dans `figures/` |
 
-D'autres commandes seront ajoutées au fil du projet. Le tableau principal et chaque figure doivent pouvoir se régénérer en une seule commande.
+Les graines, les versions et les temps mesurés sont dans `reports/annexe_reproductibilite.md`.
 
 ## Citation des données
 

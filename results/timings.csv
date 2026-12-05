@@ -1,0 +1,10 @@
+commande,etape,secondes
+python -m r7.check_markers,Vérification des marqueurs (ADR 0002),1.3
+python -m r7.eda,Qualité des séances et spectres descriptifs,83.2
+python -m r7.features,Features des 540 essais,128.1
+python -m r7.baseline,Première baseline : 4 modèles x 2 découpages,54.3
+python -m r7.reproduction,"J3 : comparaison à l'article, sensibilité",13.6
+python -m r7.j4,J4 : les 3 expériences pré-enregistrées,4.3
+python -m r7.figures prepare,Résumés d'exploration pour les figures,1.4
+python -m r7.figures all,"Toutes les figures, sans réentraînement",1.8
+python -m r7.run_all,Total,288.0
